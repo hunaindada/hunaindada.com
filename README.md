@@ -2,7 +2,7 @@
 
 Personal landing page for Hunain Dada. Plain static HTML and CSS. No framework, no build step.
 
-This repository is local only until Hunain approves a GitHub remote, a Cloudflare deploy, and DNS.
+GitHub is connected. Cloudflare deploy and DNS still wait for approval.
 
 ## Structure
 
@@ -26,6 +26,13 @@ If the title line or name changes, also update the meta tags in the `<head>` of 
 ```
 python3 scripts/generate-assets.py
 ```
+
+
+## StructuralVac references
+
+Every mention of @StructuralVac, structuralvacancy.com, X, or Price the Deal in `index.html` is wrapped in `STRUCTURALVAC-START` / `STRUCTURALVAC-END` comments so those passages can be removed in one pass. Matching `STRUCTURALVAC-FALLBACK` comments hold the substitute copy (uncomment them if you delete a start/end block). The `og-image.png` does not mention any of those names.
+
+The `no-structuralvac` branch is a fully clean version of the site with those references already removed.
 
 ## Local preview
 
