@@ -224,6 +224,7 @@ h1 {
 .bio {
   margin: 0;
   max-width: 66ch;
+  text-wrap: pretty;
 }
 
 nav {
@@ -419,6 +420,7 @@ a:hover {
 
 .card-body {
   margin: 0.9rem 0 0;
+  text-wrap: pretty;
 }
 
 .card.post time {
