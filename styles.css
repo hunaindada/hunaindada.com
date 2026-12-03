@@ -4,6 +4,9 @@
   --bg: #f4f1eb;
   --fg: #1b1916;
   --muted: #4f4b45;
+  --rule: color-mix(in srgb, var(--fg) 14%, transparent);
+  --grid: color-mix(in srgb, var(--fg) 7%, transparent);
+  --card: color-mix(in srgb, var(--bg) 82%, #fff);
   --focus: #0b57d0;
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   color-scheme: light dark;
@@ -14,6 +17,9 @@
     --bg: #141311;
     --fg: #f4f1eb;
     --muted: #b9b3a9;
+    --rule: color-mix(in srgb, var(--fg) 16%, transparent);
+    --grid: color-mix(in srgb, var(--fg) 8%, transparent);
+    --card: color-mix(in srgb, var(--bg) 86%, #fff);
     --focus: #8ab4f8;
   }
 }
@@ -36,28 +42,43 @@ body {
   font-size: 17px;
   line-height: 1.65;
   color: var(--fg);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center top;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg) 55%, transparent) 0%,
+      transparent 22rem
+    );
+}
+
 .page {
-  width: min(calc(66ch + 3rem), 100%);
+  width: min(68rem, 100%);
   margin: 0 auto;
-  padding: 3.5rem 1.5rem 4rem;
+  padding: 3.25rem 1.5rem 5rem;
 }
 
 @media (min-width: 40rem) {
   body {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     font-size: 19px;
   }
 
   .page {
-    width: min(calc(66ch + 4rem), 100%);
-    padding: 4.5rem 2rem;
+    padding: 4.75rem 2rem 6rem;
   }
 }
 
@@ -92,31 +113,41 @@ body {
 }
 
 header {
-  margin-bottom: 1.75rem;
+  max-width: 66ch;
+  margin-bottom: 1.85rem;
+  padding-bottom: 1.85rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 .mark {
-  margin: 0 0 1.35rem;
-  font-size: 1.125rem;
-  font-weight: 650;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: var(--fg);
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0 1.6rem;
+}
+
+.mark-bg,
+.mark-cut {
+  fill: var(--fg);
+}
+
+.mark-fg {
+  fill: var(--bg);
 }
 
 h1 {
   margin: 0 0 0.4em;
-  font-size: clamp(2.35rem, 5vw + 1.2rem, 3.85rem);
+  font-size: clamp(2.45rem, 5.4vw + 1.15rem, 4.15rem);
   font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  letter-spacing: -0.038em;
+  line-height: 1.02;
   text-wrap: balance;
 }
 
 .lede {
   margin: 0;
   color: var(--muted);
-  font-size: 1em;
+  font-size: 1.05em;
   line-height: 1.45;
   text-wrap: pretty;
 }
@@ -127,7 +158,7 @@ h1 {
 }
 
 nav {
-  margin-top: 2.25rem;
+  margin-top: 1.85rem;
 }
 
 .links {
@@ -143,13 +174,20 @@ nav {
   margin: 0;
 }
 
-.links a,
-.bio a {
+a {
   color: var(--fg);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
   text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent);
+}
+
+a:hover {
+  text-decoration-color: var(--fg);
+}
+
+a:active {
+  opacity: 0.8;
 }
 
 .links a {
@@ -161,14 +199,93 @@ nav {
   margin-block: calc((1lh - 44px) / 2);
 }
 
-.links a:hover,
-.bio a:hover {
+.section {
+  margin-top: 3.25rem;
+}
+
+.section h2 {
+  margin: 0 0 1rem;
+  font-size: 0.78em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  gap: 0.85rem;
+}
+
+@media (min-width: 48rem) {
+  .cards.work {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .cards.posts {
+    max-width: 44rem;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding: 1.2rem 1.25rem 1.3rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.card h3 a:hover {
   text-decoration-color: var(--fg);
 }
 
-.links a:active,
-.bio a:active {
-  opacity: 0.8;
+.card-meta {
+  margin: 0.2rem 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.88em;
+  line-height: 1.4;
+}
+
+.card p {
+  margin: 0;
+}
+
+.card.post time {
+  display: block;
+  margin: 0 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+
+.card.post p {
+  margin: 0 0 0.9rem;
+  font-size: 0.95em;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.post-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  padding-block: calc((44px - 1lh) / 2);
+  margin-block: calc((1lh - 44px) / 2);
+  margin-top: auto;
+  font-size: 0.88em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -187,9 +304,15 @@ nav {
     color: #000;
   }
 
-  .skip,
-  .mark {
+  body::before,
+  .skip {
     display: none;
+  }
+
+  .card {
+    break-inside: avoid;
+    background: #fff;
+    border-color: #ccc;
   }
 
   a {

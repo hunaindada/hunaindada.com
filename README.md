@@ -1,25 +1,27 @@
 # hunaindada.com
 
-Personal landing page for Hunain Dada. Plain static HTML and CSS. No framework, no build step.
+Personal landing page for Hunain Dada. Plain static HTML and CSS. No framework, and no JavaScript in the page itself.
 
-GitHub is connected. Cloudflare deploy and DNS still wait for approval.
+The site is served from Cloudflare Pages. Production lives at [hunaindada.com](https://hunaindada.com/). Preview deployments use the `preview` branch.
 
 ## Structure
 
-- `index.html`: home page (bio and links live here)
+- `index.html`: home page (bio, links, work cards, and posts live here)
 - `404.html`: simple not-found page
-- `styles.css`: typography, layout, light and dark theme
+- `styles.css`: typography, layout, grid motif, light and dark theme
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: HD monogram icons
 - `og-image.png`: Open Graph image (1200x630)
 - `robots.txt`, `sitemap.xml`: crawler hints
 - `_headers`: cache and security headers for Cloudflare Pages
+- `data/structuralvac-posts.json`: source for the "Latest from @StructuralVac" section
+- `scripts/update-posts.py`: regenerates the posts section from that JSON file
 - `scripts/generate-assets.py`: regenerates the favicon set and `og-image.png`
 
 ## How to edit the bio and links
 
 Open `index.html`. The bio is the paragraph marked `BIO` inside `<main>`. The links are the list marked `LINKS` inside `<nav>`.
 
-Do not use em dashes in the copy.
+The "What I'm working on" cards are in the section with that heading. Keep the claims modest, and do not use em dashes in the copy.
 
 If the title line or name changes, also update the meta tags in the `<head>` of `index.html`, then regenerate `og-image.png`:
 
@@ -27,12 +29,28 @@ If the title line or name changes, also update the meta tags in the `<head>` of 
 python3 scripts/generate-assets.py
 ```
 
-
 ## StructuralVac references
 
-Every mention of @StructuralVac, structuralvacancy.com, X, or Price the Deal in `index.html` is wrapped in `STRUCTURALVAC-START` / `STRUCTURALVAC-END` comments so those passages can be removed in one pass. Matching `STRUCTURALVAC-FALLBACK` comments hold the substitute copy (uncomment them if you delete a start/end block). The `og-image.png` does not mention any of those names.
+Mentions of @StructuralVac, structuralvacancy.com, X, or Price the Deal in the original bio, links, and meta of `index.html` are wrapped in `STRUCTURALVAC-START` / `STRUCTURALVAC-END` comments. Matching `STRUCTURALVAC-FALLBACK` comments hold the substitute copy. The work cards and posts section also mention those names; remove those sections if you drop the marked blocks. The `og-image.png` does not mention any of those names.
 
-The `no-structuralvac` branch is a fully clean version of the site with those references already removed.
+The `no-structuralvac` branch is a fully clean earlier version of the site.
+
+## Refreshing the posts section
+
+The posts are static HTML, built from `data/structuralvac-posts.json`. They are not fetched in the browser.
+
+1. Update the JSON with recent original posts (no replies or reposts). Replace any `t.co` URLs with their expanded destinations, and drop `t.co` links that only point at media on the post.
+2. Run:
+
+```
+python3 scripts/update-posts.py
+```
+
+The script rewrites the block between `<!-- POSTS:START -->` and `<!-- POSTS:END -->` in `index.html`. Dates are shown in America/Chicago.
+
+## Email
+
+`hello@hunaindada.com` is a mailto link on the page. Mail to that address is forwarded through Cloudflare Email Routing to Hunain's Gmail inbox.
 
 ## Local preview
 
@@ -44,18 +62,12 @@ python3 -m http.server 8080 --directory .
 
 Then open http://127.0.0.1:8080/
 
-## Deploy (after approval)
+## Deploy
 
-Nothing is live yet. When approved, the site can ship as static assets on Cloudflare Pages or as a Worker with static assets.
+The Cloudflare Pages project is `hunaindada`.
 
-**Cloudflare Pages.** Upload this folder, or connect the git remote later and set the output directory to `/` (no build command). `_headers` is picked up automatically by Pages.
+**Preview.** Deploy the `preview` branch. Confirm the `*.pages.dev` URL before promoting anything.
 
-**Workers static assets.** Point Wrangler at this directory, for example:
+**Production.** Production is the `main` branch on Pages, with `hunaindada.com` as the apex and `www.hunaindada.com` redirecting to it. Do not attach DNS or promote a build to production unless that change has been approved.
 
-```
-npx wrangler deploy --assets .
-```
-
-Or add a small `wrangler.toml` with `name = "hunaindada"`, `compatibility_date` set, and `[assets] directory = "."`. Attach the `hunaindada.com` zone only after DNS is approved.
-
-After deploy, confirm https://hunaindada.com/ serves `index.html`, unknown paths serve `404.html`, and the canonical, Open Graph, and sitemap URLs resolve over HTTPS.
+`_headers` is picked up automatically by Pages. After a deploy, confirm the homepage, unknown paths, `og-image.png`, and the canonical / Open Graph URLs resolve over HTTPS.
