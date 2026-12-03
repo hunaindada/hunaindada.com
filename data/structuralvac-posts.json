@@ -1,0 +1,38 @@
+{
+  "fetched_at": "2026-12-03T13:15:00Z",
+  "username": "StructuralVac",
+  "user_id": "1528085877070741504",
+  "notes": "Original posts only (replies and reposts excluded). t.co media links stripped; other t.co URLs replaced with their expanded destinations. Refresh this file, then run: python3 scripts/update-posts.py",
+  "posts": [
+    {
+      "id": "2128282341969993958",
+      "created_at": "2026-12-03T00:17:06.000Z",
+      "text": "Just got a contract turn from counsel. Turns out I was wrong about AI killing attorneys as a career - the creative pesty ones are getting even better. Ugh.",
+      "url": "https://x.com/StructuralVac/status/2128282341969993958"
+    },
+    {
+      "id": "2128200345641988131",
+      "created_at": "2026-12-02T18:51:17.000Z",
+      "text": "bro you want to lend at sofr + high 400s? Yes, me too. Market is low 200s, bro.",
+      "url": "https://x.com/StructuralVac/status/2128200345641988131"
+    },
+    {
+      "id": "2128171818833846710",
+      "created_at": "2026-12-02T16:57:55.000Z",
+      "text": "First building in Houston where the 100-year floodplain is a feature!",
+      "url": "https://x.com/StructuralVac/status/2128171818833846710"
+    },
+    {
+      "id": "2127776986151932011",
+      "created_at": "2026-12-01T14:49:00.000Z",
+      "text": "Industrial Pro Tip: Permitted use says general warehousing. Tenant moves in and it's racks of lithium batteries.\n\nTechnically warehousing, but could be an insurance issue. Worth digging in to better understand use and risk.",
+      "url": "https://x.com/StructuralVac/status/2127776986151932011"
+    },
+    {
+      "id": "2127100717110534574",
+      "created_at": "2026-11-29T18:01:45.000Z",
+      "text": "Think you can price an industrial building?\n\nOne deal a day. Tear sheet, site sketch, no price. Bid the price per SF.\n\nReply with your bid: https://structuralvacancy.com/play",
+      "url": "https://x.com/StructuralVac/status/2127100717110534574"
+    }
+  ]
+}
