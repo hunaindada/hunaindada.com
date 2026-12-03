@@ -23,7 +23,7 @@ FG = (27, 25, 22)  # #1B1916
 MUTED = (79, 75, 69)  # #4F4B45
 
 OG_NAME = "Hunain Dada"
-OG_TITLE = "Industrial Platform Lead at Urban Genesis"
+OG_TITLE = "Runs industrial at Urban Genesis"
 
 # Monogram geometry on a 32-unit grid.
 H_STEM_W = 2.75
