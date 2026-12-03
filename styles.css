@@ -221,6 +221,10 @@ h1 {
   text-wrap: pretty;
 }
 
+.lede-role {
+  margin-top: 0.2em;
+}
+
 .bio {
   margin: 0;
   max-width: 66ch;
