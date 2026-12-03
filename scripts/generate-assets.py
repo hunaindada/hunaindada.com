@@ -24,6 +24,7 @@ MUTED = (79, 75, 69)  # #4F4B45
 
 OG_NAME = "Hunain Dada"
 OG_TITLE = "Runs industrial at Urban Genesis"
+OG_ROLE = "Senior Managing Director"
 
 # Monogram geometry on a 32-unit grid.
 H_STEM_W = 2.75
@@ -142,7 +143,13 @@ def make_og_image(path: Path, inter_semibold: Path, inter_regular: Path) -> None
     title_h = title_bbox[3] - title_bbox[1]
     gap_mark_to_name = 36
     gap_name_to_title = 22
+    gap_title_to_role = 14
+    role = OG_ROLE
+    role_bbox = title_font.getbbox(role) if role else (0, 0, 0, 0)
+    role_h = (role_bbox[3] - role_bbox[1]) if role else 0
     block_h = 56 + gap_mark_to_name + name_h + gap_name_to_title + title_h
+    if role:
+        block_h += gap_title_to_role + role_h
     left = 120
     top = int((h - block_h) / 2) - 6
 
@@ -151,6 +158,9 @@ def make_og_image(path: Path, inter_semibold: Path, inter_regular: Path) -> None
     draw.text((left, name_y), name, font=name_font, fill=FG)
     title_y = name_y + name_bbox[3] + gap_name_to_title - title_bbox[1]
     draw.text((left, title_y), title, font=title_font, fill=MUTED)
+    if role:
+        role_y = title_y + title_bbox[3] + gap_title_to_role - role_bbox[1]
+        draw.text((left, role_y), role, font=title_font, fill=MUTED)
     img.save(path, format="PNG", optimize=True)
 
 

@@ -10,22 +10,29 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 /styles.css
+  ! Cache-Control
   Cache-Control: public, max-age=604800
 
 /og-image.png
+  ! Cache-Control
   Cache-Control: public, max-age=604800
 
 /favicon.svg
+  ! Cache-Control
   Cache-Control: public, max-age=604800
 
 /favicon.ico
+  ! Cache-Control
   Cache-Control: public, max-age=604800
 
 /apple-touch-icon.png
+  ! Cache-Control
   Cache-Control: public, max-age=604800
 
 /robots.txt
+  ! Cache-Control
   Cache-Control: public, max-age=86400
 
 /sitemap.xml
+  ! Cache-Control
   Cache-Control: public, max-age=86400

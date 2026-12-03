@@ -29,6 +29,12 @@ If the title line or name changes, also update the meta tags in the `<head>` of 
 python3 scripts/generate-assets.py
 ```
 
+The role line under the title (`OG_ROLE` in the script) is drawn on `og-image.png` too.
+
+## Cache busting
+
+`styles.css` and `og-image.png` are cached for a week. When either changes, bump the `?v=` date on the stylesheet link in `index.html` and `404.html`, and on the `og:image` and `twitter:image` URLs, so returning visitors and link previews pick up the new version.
+
 ## StructuralVac references
 
 Mentions of @StructuralVac, structuralvacancy.com, X, or Price the Deal in the original bio, links, and meta of `index.html` are wrapped in `STRUCTURALVAC-START` / `STRUCTURALVAC-END` comments. Matching `STRUCTURALVAC-FALLBACK` comments hold the substitute copy. The work cards and posts section also mention those names; remove those sections if you drop the marked blocks. The `og-image.png` does not mention any of those names.
