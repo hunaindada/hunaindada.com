@@ -26,12 +26,13 @@ def strip_tco(text: str) -> str:
     return re.sub(r"[ \t]+\n", "\n", cleaned).strip()
 
 
-def format_date(iso: str) -> tuple[str, str]:
+def format_date(iso: str) -> tuple[str, str, str]:
     raw = iso.replace("Z", "+00:00")
     dt = datetime.fromisoformat(raw).astimezone(TZ)
     # %-d / %-I are GNU strftime extensions, available on this box.
     label = dt.strftime("%b %-d, %Y")
-    return dt.isoformat(), label
+    time_label = dt.strftime("%-I:%M %p")
+    return dt.isoformat(), label, time_label
 
 
 def linkify(text: str) -> str:
@@ -54,12 +55,13 @@ def render_posts(posts: list[dict]) -> str:
         post_id = html.escape(str(post["id"]))
         url = html.escape(post.get("url") or f"https://x.com/StructuralVac/status/{post_id}", quote=True)
         text = strip_tco(post["text"])
-        datetime_attr, label = format_date(post["created_at"])
+        datetime_attr, label, time_label = format_date(post["created_at"])
+        hidden = html.escape(f", {label}, {time_label}")
         articles.append(
             "      <article class=\"card post\">\n"
             f'        <time datetime="{html.escape(datetime_attr, quote=True)}">{html.escape(label)}</time>\n'
             f"        <p>{linkify(text)}</p>\n"
-            f'        <a class="post-link" href="{url}">View on X</a>\n'
+            f'        <a class="post-link" href="{url}">View on X<span class="visually-hidden">{hidden}</span></a>\n'
             "      </article>"
         )
     return "\n".join(articles)

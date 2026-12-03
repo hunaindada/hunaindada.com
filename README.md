@@ -21,7 +21,7 @@ The site is served from Cloudflare Pages. Production lives at [hunaindada.com](h
 
 Open `index.html`. The bio is the paragraph marked `BIO` inside `<main>`. The links are the list marked `LINKS` inside `<nav>`.
 
-The "What I'm working on" cards are in the section with that heading. Keep the claims modest, and do not use em dashes in the copy.
+The "What I'm working on" cards are in the section with that heading. Keep the claims modest, and do not use em dashes in the copy. Exchange links to https://urban-genesis.com/. The contact line under the link row is the mailto for hello@hunaindada.com.
 
 If the title line or name changes, also update the meta tags in the `<head>` of `index.html`, then regenerate `og-image.png`:
 
@@ -46,7 +46,7 @@ The posts are static HTML, built from `data/structuralvac-posts.json`. They are 
 python3 scripts/update-posts.py
 ```
 
-The script rewrites the block between `<!-- POSTS:START -->` and `<!-- POSTS:END -->` in `index.html`. Dates are shown in America/Chicago.
+The script rewrites the block between `<!-- POSTS:START -->` and `<!-- POSTS:END -->` in `index.html`. Dates are shown in America/Chicago. Each "View on X" link includes a visually hidden date and time so the accessible names are unique.
 
 ## Email
 

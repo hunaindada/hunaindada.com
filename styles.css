@@ -8,6 +8,7 @@
   --grid: color-mix(in srgb, var(--fg) 7%, transparent);
   --card: color-mix(in srgb, var(--bg) 82%, #fff);
   --focus: #0b57d0;
+  --page: 46.5rem;
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   color-scheme: light dark;
 }
@@ -67,7 +68,7 @@ body::before {
 }
 
 .page {
-  width: min(68rem, 100%);
+  width: min(calc(var(--page) + 3rem), 100%);
   margin: 0 auto;
   padding: 3.25rem 1.5rem 5rem;
 }
@@ -78,6 +79,7 @@ body::before {
   }
 
   .page {
+    width: min(calc(var(--page) + 4rem), 100%);
     padding: 4.75rem 2rem 6rem;
   }
 }
@@ -98,6 +100,18 @@ body::before {
   z-index: 10;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 :focus {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
@@ -113,7 +127,6 @@ body::before {
 }
 
 header {
-  max-width: 66ch;
   margin-bottom: 1.85rem;
   padding-bottom: 1.85rem;
   border-bottom: 1px solid var(--rule);
@@ -121,9 +134,9 @@ header {
 
 .mark {
   display: block;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin: 0 0 1.6rem;
+  width: 2.85rem;
+  height: 2.85rem;
+  margin: 0 0 1.15rem;
 }
 
 .mark-bg,
@@ -135,19 +148,29 @@ header {
   fill: var(--bg);
 }
 
+.hero-accent {
+  display: block;
+  width: 2.85rem;
+  height: 2px;
+  margin: 0 0 1.45rem;
+  background: var(--fg);
+}
+
 h1 {
   margin: 0 0 0.4em;
-  font-size: clamp(2.45rem, 5.4vw + 1.15rem, 4.15rem);
+  max-width: 66ch;
+  font-size: clamp(2.85rem, 8vw + 0.8rem, 5rem);
   font-weight: 600;
-  letter-spacing: -0.038em;
-  line-height: 1.02;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
   text-wrap: balance;
 }
 
 .lede {
   margin: 0;
+  max-width: 66ch;
   color: var(--muted);
-  font-size: 1.05em;
+  font-size: 1.08em;
   line-height: 1.45;
   text-wrap: pretty;
 }
@@ -190,7 +213,9 @@ a:active {
   opacity: 0.8;
 }
 
-.links a {
+.links a,
+.contact a,
+.post-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -199,12 +224,25 @@ a:active {
   margin-block: calc((1lh - 44px) / 2);
 }
 
+.contact {
+  margin: 1.5rem 0 0;
+  max-width: 66ch;
+}
+
+.contact-label {
+  display: block;
+  margin: 0 0 0.15rem;
+  color: var(--muted);
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+
 .section {
   margin-top: 3.25rem;
 }
 
 .section h2 {
-  margin: 0 0 1rem;
+  margin: 0 0 1.15rem;
   font-size: 0.78em;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -214,76 +252,126 @@ a:active {
 
 .cards {
   display: grid;
-  gap: 0.85rem;
-}
-
-@media (min-width: 48rem) {
-  .cards.work {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
-
-  .cards.posts {
-    max-width: 44rem;
-  }
+  gap: 0.9rem;
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  height: 100%;
   margin: 0;
-  padding: 1.2rem 1.25rem 1.3rem;
+  padding: 1.35rem 1.4rem 1.4rem;
   background: var(--card);
   border: 1px solid var(--rule);
   border-radius: 10px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .card-arrow {
+    transition: transform 0.16s ease;
+  }
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--fg) 34%, transparent);
+  background: color-mix(in srgb, var(--card) 88%, var(--fg) 4%);
+}
+
+.card:has(.card-link:focus-visible),
+.card:has(.post-link:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
 .card h3 {
   margin: 0;
-  font-size: 1.05em;
+  font-size: 1.08em;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
 
-.card h3 a:hover {
-  text-decoration-color: var(--fg);
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link:hover,
+.card-link:active {
+  text-decoration: none;
+  opacity: 1;
+}
+
+.card-link::after,
+.post-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.card-link:focus,
+.card-link:focus-visible,
+.post-link:focus,
+.post-link:focus-visible {
+  outline: none;
+}
+
+.card-arrow {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.45em;
+  margin-bottom: 0.08em;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+
+.card:hover .card-arrow,
+.card:focus-within .card-arrow {
+  transform: rotate(45deg) translate(0.08em, -0.08em);
 }
 
 .card-meta {
-  margin: 0.2rem 0 0.7rem;
+  margin: 0.5rem 0 0;
   color: var(--muted);
   font-size: 0.88em;
   line-height: 1.4;
 }
 
-.card p {
-  margin: 0;
+.card-body {
+  margin: 0.9rem 0 0;
 }
 
 .card.post time {
   display: block;
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.85rem;
   color: var(--muted);
   font-size: 0.82em;
   line-height: 1.4;
 }
 
 .card.post p {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.95rem;
   font-size: 0.95em;
   line-height: 1.55;
   white-space: pre-wrap;
+  text-wrap: pretty;
+}
+
+.card.post p a {
+  position: relative;
+  z-index: 2;
 }
 
 .post-link {
-  display: inline-flex;
-  align-items: center;
   align-self: flex-start;
-  min-height: 44px;
-  padding-block: calc((44px - 1lh) / 2);
-  margin-block: calc((1lh - 44px) / 2);
   margin-top: auto;
   font-size: 0.88em;
 }
@@ -305,7 +393,9 @@ a:active {
   }
 
   body::before,
-  .skip {
+  .skip,
+  .hero-accent,
+  .card-arrow {
     display: none;
   }
 
