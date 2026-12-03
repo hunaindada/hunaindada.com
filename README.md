@@ -6,22 +6,20 @@ The site is served from Cloudflare Pages. Production lives at [hunaindada.com](h
 
 ## Structure
 
-- `index.html`: home page (bio, links, work cards, and posts live here)
+- `index.html`: home page (bio, links, contact, work cards and footer live here)
 - `404.html`: simple not-found page
 - `styles.css`: typography, layout, grid motif, light and dark theme
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: HD monogram icons
 - `og-image.png`: Open Graph image (1200x630)
 - `robots.txt`, `sitemap.xml`: crawler hints
 - `_headers`: cache and security headers for Cloudflare Pages
-- `data/structuralvac-posts.json`: source for the "Latest from @StructuralVac" section
-- `scripts/update-posts.py`: regenerates the posts section from that JSON file
 - `scripts/generate-assets.py`: regenerates the favicon set and `og-image.png`
 
 ## How to edit the bio and links
 
 Open `index.html`. The title line is the `lede` paragraph under the name, with the role on the `lede-role` line below it. The bio is the paragraph marked `BIO` inside `<main>`. The links are the list marked `LINKS` inside `<nav>`.
 
-The "What I'm working on" cards are in the section with that heading. Keep the claims modest, and do not use em dashes in the copy. Exchange links to https://exchangeindustrial.com/ (in the bio and on its card). The contact line under the link row is the mailto for hello@hunaindada.com. The link row uses pill buttons with inline SVG icons.
+The "What I'm working on" cards are in the section with that heading. Keep the claims modest, and do not use em dashes in the copy. Exchange links to https://exchangeindustrial.com/ (in the bio and on its card). The contact line under the link row is a pill button that opens a mail to hello@hunaindada.com. The link row and the contact button share the same pill style with inline SVG icons.
 
 If the title line or name changes, also update the meta tags in the `<head>` of `index.html`, then regenerate `og-image.png`:
 
@@ -37,22 +35,13 @@ The role line under the title (`OG_ROLE` in the script) is drawn on `og-image.pn
 
 ## StructuralVac references
 
-Mentions of @StructuralVac, structuralvacancy.com, X, or Price the Deal in the original bio, links, and meta of `index.html` are wrapped in `STRUCTURALVAC-START` / `STRUCTURALVAC-END` comments. Matching `STRUCTURALVAC-FALLBACK` comments hold the substitute copy. The work cards and posts section also mention those names; remove those sections if you drop the marked blocks. The `og-image.png` does not mention any of those names.
+Mentions of @StructuralVac, structuralvacancy.com, X, or Price the Deal in the original bio, links, and meta of `index.html` are wrapped in `STRUCTURALVAC-START` / `STRUCTURALVAC-END` comments. Matching `STRUCTURALVAC-FALLBACK` comments hold the substitute copy. The work cards also mention those names; remove those cards if you drop the marked blocks. The `og-image.png` does not mention any of those names.
 
 The `no-structuralvac` branch is a fully clean earlier version of the site.
 
-## Refreshing the posts section
+## Posts section (removed)
 
-The posts are static HTML, built from `data/structuralvac-posts.json`. They are not fetched in the browser.
-
-1. Update the JSON with recent original posts (no replies or reposts). Replace any `t.co` URLs with their expanded destinations, and drop `t.co` links that only point at media on the post.
-2. Run:
-
-```
-python3 scripts/update-posts.py
-```
-
-The script rewrites the block between `<!-- POSTS:START -->` and `<!-- POSTS:END -->` in `index.html`. Dates are shown in America/Chicago. Each "View on X" link includes a visually hidden date and time so the accessible names are unique.
+The "Latest from @StructuralVac" section was removed in December 2026, along with `scripts/update-posts.py` and `data/structuralvac-posts.json`. Both are in the git history if the section comes back.
 
 ## Email
 

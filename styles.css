@@ -100,18 +100,6 @@ body::before {
   z-index: 10;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 :focus {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
@@ -260,7 +248,8 @@ a:hover {
   text-decoration-color: var(--fg);
 }
 
-.links a {
+.links a,
+.contact .pill {
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
@@ -276,7 +265,9 @@ a:hover {
 }
 
 .links a:hover,
-.links a:active {
+.links a:active,
+.contact .pill:hover,
+.contact .pill:active {
   text-decoration: none;
   opacity: 1;
   border-color: color-mix(in srgb, var(--fg) 36%, transparent);
@@ -301,14 +292,6 @@ a:hover {
   color: var(--muted);
   font-size: 0.82em;
   line-height: 1.4;
-}
-
-.contact a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding-block: calc((44px - 1lh) / 2);
-  margin: 0;
 }
 
 .section {
@@ -342,7 +325,8 @@ a:hover {
 
 @media (prefers-reduced-motion: no-preference) {
   .card,
-  .links a {
+  .links a,
+  .contact .pill {
     transition: border-color 0.16s ease, background-color 0.16s ease;
   }
 
@@ -356,8 +340,7 @@ a:hover {
   background: color-mix(in srgb, var(--card) 88%, var(--fg) 4%);
 }
 
-.card:has(.card-link:focus-visible),
-.card:has(.post-link:focus-visible) {
+.card:has(.card-link:focus-visible) {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
@@ -376,15 +359,12 @@ a:hover {
 }
 
 .card-link:hover,
-.card-link:active,
-.post-link:hover,
-.post-link:active {
+.card-link:active {
   text-decoration: none;
   opacity: 1;
 }
 
-.card-link::after,
-.post-link::after {
+.card-link::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -392,9 +372,7 @@ a:hover {
 }
 
 .card-link:focus,
-.card-link:focus-visible,
-.post-link:focus,
-.post-link:focus-visible {
+.card-link:focus-visible {
   outline: none;
 }
 
@@ -427,36 +405,17 @@ a:hover {
   text-wrap: pretty;
 }
 
-.card.post time {
-  display: block;
-  margin: 0 0 0.85rem;
+.site-footer {
+  margin-top: 3.25rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.82em;
   line-height: 1.4;
 }
 
-.card.post p {
-  margin: 0 0 0.95rem;
-  font-size: 0.95em;
-  line-height: 1.55;
-  white-space: pre-wrap;
-  text-wrap: pretty;
-}
-
-.card.post p a {
-  position: relative;
-  z-index: 2;
-}
-
-.post-link {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  min-height: 44px;
-  padding-block: calc((44px - 1lh) / 2);
-  margin-top: auto;
-  margin-bottom: calc((1lh - 44px) / 2);
-  font-size: 0.88em;
+.site-footer p {
+  margin: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
