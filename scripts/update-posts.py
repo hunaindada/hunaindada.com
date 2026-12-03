@@ -61,7 +61,7 @@ def render_posts(posts: list[dict]) -> str:
             "      <article class=\"card post\">\n"
             f'        <time datetime="{html.escape(datetime_attr, quote=True)}">{html.escape(label)}</time>\n'
             f"        <p>{linkify(text)}</p>\n"
-            f'        <a class="post-link" href="{url}">View on X<span class="visually-hidden">{hidden}</span></a>\n'
+            f'        <a class="post-link" href="{url}">View on X <span class="card-arrow" aria-hidden="true"></span><span class="visually-hidden">{hidden}</span></a>\n'
             "      </article>"
         )
     return "\n".join(articles)

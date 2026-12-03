@@ -21,7 +21,7 @@ The site is served from Cloudflare Pages. Production lives at [hunaindada.com](h
 
 Open `index.html`. The bio is the paragraph marked `BIO` inside `<main>`. The links are the list marked `LINKS` inside `<nav>`.
 
-The "What I'm working on" cards are in the section with that heading. Keep the claims modest, and do not use em dashes in the copy. Exchange links to https://urban-genesis.com/. The contact line under the link row is the mailto for hello@hunaindada.com.
+The "What I'm working on" cards are in the section with that heading. Keep the claims modest, and do not use em dashes in the copy. Exchange links to https://urban-genesis.com/. The contact line under the link row is the mailto for hello@hunaindada.com. The hero eyebrow is Houston, Texas; the link row uses pill buttons with inline SVG icons.
 
 If the title line or name changes, also update the meta tags in the `<head>` of `index.html`, then regenerate `og-image.png`:
 
