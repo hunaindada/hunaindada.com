@@ -155,5 +155,10 @@
       <a class="footer-link" href="https://www.linkedin.com/in/hunaindada" rel="me noopener" target="_blank">LinkedIn<span class="arrow arrow-ne" aria-hidden="true"></span></a>
     </footer>
   </div>
+  <script>
+  /* Outbound link clicks: page path and destination host + path only. No cookies, no IDs. See README. */
+  (function(){function t(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!/^https?:$/.test(a.protocol)||a.hostname===location.hostname)return;try{navigator.sendBeacon("/api/e",JSON.stringify({p:location.pathname,d:a.hostname+a.pathname}))}catch(x){}}document.addEventListener("click",t);document.addEventListener("auxclick",function(e){if(e.button===1)t(e)})})();
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "23b48a6c06b943f2a88835d54ff718c3"}'></script>
 </body>
 </html>
