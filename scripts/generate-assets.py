@@ -26,6 +26,7 @@ DEFAULT_MARK = "bays"
 INK = "#16140F"
 PAPER = "#F3F0E8"
 ACCENT = "#EB4A09"
+DOOR = "#FF6A2B"  # brighter orange so the open door reads at 16px
 
 # Copy shown on the share image. Keep in sync with index.html.
 OG_NAME = "Hunain Dada"
@@ -43,14 +44,14 @@ def _tile(body: str, radius: float, label: str) -> str:
 
 
 def mark_bays(radius: float = 7) -> str:
-    """Four dock bays in a row. One door is open, in the accent color."""
-    bars = []
-    x = 4.5
-    for i in range(4):
-        fill = ACCENT if i == 2 else PAPER
-        bars.append(f'  <rect x="{x}" y="8" width="4" height="16" rx="0.9" fill="{fill}"/>\n')
-        x += 6.0
-    return _tile("".join(bars), radius, "Hunain Dada")
+    """Three wide dock bays in a light wall. The middle door is open, in orange."""
+    body = (
+        f'  <rect x="3" y="6" width="26" height="20" fill="{PAPER}"/>\n'
+        f'  <rect x="5.2" y="12.2" width="6.6" height="13.8" fill="{INK}"/>\n'
+        f'  <rect x="12.7" y="12.2" width="6.6" height="13.8" fill="{DOOR}"/>\n'
+        f'  <rect x="20.2" y="12.2" width="6.6" height="13.8" fill="{INK}"/>\n'
+    )
+    return _tile(body, radius, "Hunain Dada")
 
 
 def mark_span(radius: float = 7) -> str:
@@ -120,7 +121,7 @@ body {{ margin: 0; width: 1200px; height: 630px; position: relative; overflow: h
 .name {{ position: absolute; left: 66px; top: 196px; margin: 0; font-size: 196px; font-weight: 650; letter-spacing: -0.052em; line-height: .9; white-space: nowrap; }}
 .name i {{ font-style: normal; color: {ACCENT}; }}
 .state {{ position: absolute; left: 72px; top: 410px; margin: 0; font-size: 46px; font-weight: 500; letter-spacing: -0.025em; }}
-.role {{ position: absolute; right: 72px; top: 428px; margin: 0; font: 500 20px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: #5C564C; }}
+.role {{ position: absolute; left: 790px; top: 428px; margin: 0; padding-left: 26px; border-left: 1px solid rgba(22,20,15,.34); font: 500 20px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: #4A453D; }}
 .ruler {{ position: absolute; left: 72px; right: 72px; bottom: 72px; height: 34px; border-bottom: 1px solid rgba(22,20,15,.34);
   background:
     repeating-linear-gradient(90deg, rgba(22,20,15,.34) 0 1px, transparent 1px 96px) 0 100% / 100% 22px no-repeat,

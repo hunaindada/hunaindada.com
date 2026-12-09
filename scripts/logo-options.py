@@ -22,7 +22,7 @@ spec.loader.exec_module(gen)
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/workspace/hunaindada-shots/logo-options.png")
 
 OPTIONS = [
-    ("A", "bays", "Bays", "Four dock bays in a row, one door open. Reads at 16px and echoes the ruler on the page."),
+    ("A", "bays", "Bays", "Three wide dock bays in a wall. The middle door is open, in bright orange. Reworked so the open door reads at 16px."),
     ("B", "span", "Span", "An H built as two walls and a dimension line between them. The most drawn-by-hand of the three."),
     ("C", "dock", "Dock", "A dock wall in elevation, four doors, one open. The most literal, and the most recognizable to the trade."),
 ]
