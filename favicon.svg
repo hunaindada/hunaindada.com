@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="HD">
-  <rect width="32" height="32" rx="6" fill="#1B1916"/>
-  <rect x="5.15" y="7.6" width="2.75" height="16.8" fill="#F4F1EB"/>
-  <rect x="12.25" y="7.6" width="2.75" height="16.8" fill="#F4F1EB"/>
-  <rect x="5.15" y="14.25" width="9.85" height="2.75" fill="#F4F1EB"/>
-  <rect x="17.55" y="7.6" width="2.75" height="16.8" fill="#F4F1EB"/>
-  <rect x="18.4" y="7.6" width="8.55" height="16.8" rx="5.4" fill="#F4F1EB"/>
-  <rect x="20.2" y="10.25" width="4" height="11.5" rx="3.1" fill="#1B1916"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Hunain Dada">
+  <rect width="32" height="32" rx="7" fill="#16140F"/>
+  <rect x="4.5" y="8" width="4" height="16" rx="0.9" fill="#F3F0E8"/>
+  <rect x="10.5" y="8" width="4" height="16" rx="0.9" fill="#F3F0E8"/>
+  <rect x="16.5" y="8" width="4" height="16" rx="0.9" fill="#EB4A09"/>
+  <rect x="22.5" y="8" width="4" height="16" rx="0.9" fill="#F3F0E8"/>
 </svg>
