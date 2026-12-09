@@ -22,15 +22,21 @@ The site is served from Cloudflare Pages. Production lives at [hunaindada.com](h
 - Type: Inter Tight for everything, set big and tight for the name. System monospace for small labels.
 - One accent, dock-door orange (`--accent`). Used for the name's period, the ruler marker, row hover, section numbers and the contact underline. Text uses the darker `--accent-ink` so contrast stays above 4.5:1.
 - Signature detail: the ruler under the name. Major ticks every two grid cells, minor every half cell, like dock bays on a wall. The grid behind the hero uses the same cell size. In browsers with scroll-driven animations an orange marker travels along the ruler as you scroll.
-- Motion: the ruler draws in on load, rows tint and their arrow moves on hover or focus, pills invert on hover. All of it sits behind `prefers-reduced-motion: no-preference`.
-- Mobile first. One column below 48rem, label-and-content columns from 64rem. Safe-area insets are respected (`viewport-fit=cover`).
+- Motion: the ruler draws in on load, rows tint and their arrow moves on hover or focus. All of it sits behind `prefers-reduced-motion: no-preference`.
+- Mobile first. One column below 48rem, label-and-content columns from 64rem. The page widens on large screens (1440px from 90rem, 1600px from 110rem). Safe-area insets are respected (`viewport-fit=cover`).
+- Faint vertical bay lines run down the page, and the footer repeats a quieter ruler, so the dock-bay idea carries past the hero.
+- Point of view uses numbered 01/02/03 markers instead of dashes.
+
+## Optional slots
+
+`index.html` has two commented-out blocks: a portrait in the hero (`PORTRAIT`) and a `TRACK RECORD` section between Working on and Point of view. Uncomment one and fill it in. While they stay commented out, nothing shows and no gap is left. Use only confirmed facts.
 
 ## How to edit the copy and links
 
 Open `index.html`.
 
 - Name, statement and role: the `h1` and the `hero-meta` block.
-- About paragraph: the paragraph marked `BIO`. The link pills are the list marked `LINKS`.
+- About paragraph: the paragraph marked `BIO`. The link pills were removed because they repeated the Working on rows. LinkedIn is in the footer.
 - Working on: the three `row` items. A `TODO(Hunain)` comment marks the line that still needs a description of each game.
 - Point of view: the three lines in the `pov` list. They are drafted opinions (marked `TODO(Hunain)`), so edit them freely.
 - Contact: the `mail` link.
@@ -41,7 +47,7 @@ Do not use em dashes in the copy. If the name or statement changes, also update 
 
 Three marks live in `scripts/generate-assets.py`:
 
-- `bays` (default): four dock bays, one door open.
+- `bays` (default): three wide dock bays in a light wall, the middle door open in bright orange. Reworked so the open door reads at 16px.
 - `span`: an H made from two walls and a dimension line.
 - `dock`: a dock wall in elevation with slatted doors.
 
