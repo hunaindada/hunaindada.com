@@ -16,3 +16,15 @@ What changed:
 - Small footer added at the end of the page.
 
 Copy rule: no em dashes.
+
+## Dec 8, 2026: redesign on the `preview` branch
+
+Hunain asked for a bolder, more distinctive site and a new logo. Built on `preview` only. Nothing here is on production or `main` until he approves it.
+
+- Full redesign. See "Design system" in the README. New type (self-hosted Inter Tight), one orange accent, a ruler as the signature detail, hairline rows instead of cards.
+- Copy rewritten. Locked facts are unchanged. The three "Point of view" lines are drafted opinions for Hunain to edit or replace. The games row has no per-game description yet because only the two names are confirmed.
+- The "Latest from @StructuralVac" section stays removed.
+- New mark ("bays", with "span" and "dock" as swaps) replaces the HD monogram. `og-image.png`, the favicons and the header logo all come from `scripts/generate-assets.py`.
+- `_headers` now allows `font-src 'self'` and caches `/fonts/*` for 30 days.
+
+Copy rules still apply: no em dashes, no location mentions.

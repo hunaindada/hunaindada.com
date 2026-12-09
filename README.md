@@ -6,42 +6,56 @@ The site is served from Cloudflare Pages. Production lives at [hunaindada.com](h
 
 ## Structure
 
-- `index.html`: home page (bio, links, contact, work cards and footer live here)
-- `404.html`: simple not-found page
-- `styles.css`: typography, layout, grid motif, light and dark theme
-- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: HD monogram icons
-- `og-image.png`: Open Graph image (1200x630)
-- `robots.txt`, `sitemap.xml`: crawler hints
-- `_headers`: cache and security headers for Cloudflare Pages
-- `scripts/generate-assets.py`: regenerates the favicon set and `og-image.png`
+- `index.html`: the page. Hero, then four sections (About, Working on, Point of view, Contact).
+- `404.html`: not-found page, same system.
+- `styles.css`: all styling. Tokens at the top (`--paper`, `--ink`, `--accent`, `--cell`).
+- `fonts/inter-tight-latin.woff2`: self-hosted Inter Tight, Latin subset, weights 400 to 700 (about 17 KB). Licensed under the SIL Open Font License.
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: the mark. Also used in the page header.
+- `og-image.png`: share image (1200x630), drawn from HTML by `scripts/generate-assets.py`.
+- `robots.txt`, `sitemap.xml`: crawler hints.
+- `_headers`: cache and security headers for Cloudflare Pages.
+- `scripts/generate-assets.py`: regenerates the mark files and `og-image.png`.
+- `scripts/logo-options.py`: renders a side-by-side image of the logo options.
 
-## How to edit the bio and links
+## Design system
 
-Open `index.html`. The title line is the `lede` paragraph under the name, with the role on the `lede-role` line below it. The bio is the paragraph marked `BIO` inside `<main>`. The links are the list marked `LINKS` inside `<nav>`.
+- Type: Inter Tight for everything, set big and tight for the name. System monospace for small labels.
+- One accent, dock-door orange (`--accent`). Used for the name's period, the ruler marker, row hover, section numbers and the contact underline. Text uses the darker `--accent-ink` so contrast stays above 4.5:1.
+- Signature detail: the ruler under the name. Major ticks every two grid cells, minor every half cell, like dock bays on a wall. The grid behind the hero uses the same cell size. In browsers with scroll-driven animations an orange marker travels along the ruler as you scroll.
+- Motion: the ruler draws in on load, rows tint and their arrow moves on hover or focus, pills invert on hover. All of it sits behind `prefers-reduced-motion: no-preference`.
+- Mobile first. One column below 48rem, label-and-content columns from 64rem. Safe-area insets are respected (`viewport-fit=cover`).
 
-The "What I'm working on" cards are in the section with that heading. Keep the claims modest, and do not use em dashes in the copy. Exchange links to https://exchangeindustrial.com/ (in the bio and on its card). The contact line under the link row is a pill button that opens a mail to hello@hunaindada.com. The link row and the contact button share the same pill style with inline SVG icons.
+## How to edit the copy and links
 
-If the title line or name changes, also update the meta tags in the `<head>` of `index.html`, then regenerate `og-image.png`:
+Open `index.html`.
+
+- Name, statement and role: the `h1` and the `hero-meta` block.
+- About paragraph: the paragraph marked `BIO`. The link pills are the list marked `LINKS`.
+- Working on: the three `row` items. A `TODO(Hunain)` comment marks the line that still needs a description of each game.
+- Point of view: the three lines in the `pov` list. They are drafted opinions (marked `TODO(Hunain)`), so edit them freely.
+- Contact: the `mail` link.
+
+Do not use em dashes in the copy. If the name or statement changes, also update the meta tags in the `<head>`, then regenerate `og-image.png` (set the text in `OG_NAME`, `OG_STATEMENT` and `OG_ROLE` in `scripts/generate-assets.py`).
+
+## Logo
+
+Three marks live in `scripts/generate-assets.py`:
+
+- `bays` (default): four dock bays, one door open.
+- `span`: an H made from two walls and a dimension line.
+- `dock`: a dock wall in elevation with slatted doors.
+
+Swap the mark everywhere (favicon, touch icon, header logo, share image):
 
 ```
-python3 scripts/generate-assets.py
+python3 scripts/generate-assets.py --mark span
 ```
 
-The role line under the title (`OG_ROLE` in the script) is drawn on `og-image.png` too.
+`python3 scripts/logo-options.py` renders them side by side. The generator needs Playwright with Chromium and Pillow.
 
 ## Cache busting
 
-`styles.css` and `og-image.png` are cached for a week. When either changes, bump the `?v=` date on the stylesheet link in `index.html` and `404.html`, and on the `og:image` and `twitter:image` URLs, so returning visitors and link previews pick up the new version.
-
-## StructuralVac references
-
-Mentions of @StructuralVac, structuralvacancy.com, X, or Price the Deal in the original bio, links, and meta of `index.html` are wrapped in `STRUCTURALVAC-START` / `STRUCTURALVAC-END` comments. Matching `STRUCTURALVAC-FALLBACK` comments hold the substitute copy. The work cards also mention those names; remove those cards if you drop the marked blocks. The `og-image.png` does not mention any of those names.
-
-The `no-structuralvac` branch is a fully clean earlier version of the site.
-
-## Posts section (removed)
-
-The "Latest from @StructuralVac" section was removed in December 2026, along with `scripts/update-posts.py` and `data/structuralvac-posts.json`. Both are in the git history if the section comes back.
+`styles.css` and `og-image.png` are cached for a week, and the font for 30 days. When the CSS or the share image changes, bump the `?v=` date on the stylesheet link in `index.html` and `404.html`, and on the `og:image` and `twitter:image` URLs.
 
 ## Email
 
