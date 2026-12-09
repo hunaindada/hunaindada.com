@@ -2,51 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Page not found · Hunain Dada</title>
   <meta name="description" content="That page is not on this site.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#F4F1EB" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12100D" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="/styles.css?v=20261203-2">
+  <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261209">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="page">
-    <header>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-glow"></div>
-        <div class="hero-plate">
-        <svg class="hero-plate-lines" viewBox="0 0 108 108" fill="none" aria-hidden="true" focusable="false">
-          <rect x="8.5" y="8.5" width="91" height="91" stroke="currentColor" stroke-width="0.85"/>
-          <path d="M0 14H8M14 0V8M94 0V8M100 14H108M0 94H8M14 100V108M94 100V108M100 94H108" stroke="currentColor" stroke-width="1.1"/>
-          <path d="M8.5 31.5H99.5M8.5 54H99.5M8.5 76.5H99.5M31.5 8.5V99.5M54 8.5V99.5M76.5 8.5V99.5" stroke="currentColor" stroke-width="0.45"/>
-          <path d="M8.5 4.5H99.5M8.5 4.5V7.5M99.5 4.5V7.5" stroke="currentColor" stroke-width="0.75"/>
-        </svg>
-          <svg class="mark" viewBox="0 0 32 32" width="54" height="54" aria-hidden="true" focusable="false">
-        <rect class="mark-bg" width="32" height="32" rx="6"/>
-        <g class="mark-fg">
-          <rect x="5.15" y="7.6" width="2.75" height="16.8"/>
-          <rect x="12.25" y="7.6" width="2.75" height="16.8"/>
-          <rect x="5.15" y="14.25" width="9.85" height="2.75"/>
-          <rect x="17.55" y="7.6" width="2.75" height="16.8"/>
-          <rect x="18.4" y="7.6" width="8.55" height="16.8" rx="5.4"/>
-        </g>
-        <rect class="mark-cut" x="20.2" y="10.25" width="4" height="11.5" rx="3.1"/>
-      </svg>
-        </div>
+  <div class="wrap">
+    <header class="hero">
+      <div class="bar">
+        <a class="brand" href="/" aria-label="Hunain Dada, home"><img src="/favicon.svg" width="32" height="32" alt=""></a>
       </div>
-      <h1>Page not found</h1>
-      <p class="lede">That page is not on this site.</p>
+      <h1 class="name name-sm"><span class="name-line">Page</span> <span class="name-line">not found<span class="dot" aria-hidden="true">.</span></span></h1>
+      <div class="hero-meta">
+        <p class="statement">That page is not on this site.</p>
+      </div>
+      <div class="ruler" aria-hidden="true"><span class="ruler-mark"></span></div>
     </header>
 
     <main id="main">
-      <p class="bio"><a href="/">Back to Hunain Dada</a></p>
+      <section class="sec">
+        <div class="sec-body">
+          <a class="mail" href="/">Back to Hunain Dada<span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </section>
     </main>
   </div>
 </body>
