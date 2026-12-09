@@ -86,3 +86,47 @@ The Cloudflare Pages project is `hunaindada`.
 **Production.** Production is the `main` branch on Pages, with `hunaindada.com` as the apex and `www.hunaindada.com` redirecting to it. Do not attach DNS or promote a build to production unless that change has been approved.
 
 `_headers` is picked up automatically by Pages. After a deploy, confirm the homepage, unknown paths, `og-image.png`, and the canonical / Open Graph URLs resolve over HTTPS.
+
+## Analytics
+
+Two things, both free of cookies and personal data. No consent banner is needed.
+
+- **Cloudflare Web Analytics** is a deferred script at the end of `index.html` (site token `23b48a6c06b943f2a88835d54ff718c3`, hostname `hunaindada.com`). It is read in the Cloudflare dashboard under Web Analytics. The site was created with auto-install off, so nothing is injected anywhere else. The `_headers` CSP allows `static.cloudflareinsights.com` and `cloudflareinsights.com` for it.
+- **Outbound link clicks** are logged by a small inline script in `index.html` and the function in `functions/api/e.js`. A click or middle-click on an `http(s)` link to another host sends one `navigator.sendBeacon` to `/api/e` and never delays navigation. Stored per click: the page path, the destination host plus path (no query string or fragment), a UTC timestamp and the two-letter country Cloudflare reports. Not stored: IP, user agent, cookies, IDs, `mailto:` links. The function drops requests without a same-site `Origin` or `Referer`, and requests whose user agent looks like a bot, crawler, headless browser or script.
+
+### Reading the click data
+
+Clicks live in the D1 table `outbound_clicks` (schema in `migrations/0001_outbound_clicks.sql`). Preview data goes to `hunaindada-analytics-preview`, and production data will go to `hunaindada-analytics`. Query from the dashboard (Storage and databases, D1, Console), the Cloudflare connector, or:
+
+```
+npx wrangler d1 execute hunaindada-analytics --remote --command "<SQL>"
+```
+
+Clicks by destination, last 30 days:
+
+```sql
+SELECT dest, COUNT(*) AS clicks, MAX(datetime(ts / 1000, 'unixepoch')) AS last_click_utc
+FROM outbound_clicks
+WHERE ts > (strftime('%s', 'now') - 30 * 86400) * 1000
+GROUP BY dest
+ORDER BY clicks DESC;
+```
+
+Clicks per day by country: `SELECT date(ts / 1000, 'unixepoch') AS day, country, COUNT(*) FROM outbound_clicks GROUP BY day, country ORDER BY day DESC;`
+
+### Deploying the function
+
+`functions/api/e.js` is a standard Pages Function, so a Git-connected build or `wrangler pages deploy .` picks it up. Direct uploads through the API do not compile `functions/`, so build the single-file worker first and upload it as `_worker.js` together with `_routes.json` (`{"version":1,"include":["/api/*"],"exclude":[]}`, which keeps static files off the worker):
+
+```
+scripts/build-worker.sh /tmp/hunaindada-worker/_worker.js
+```
+
+The D1 binding is named `DB`. It is set per environment on the Pages project (Settings, Bindings), or with the API under `deployment_configs.preview.d1_databases` and `deployment_configs.production.d1_databases`.
+
+### Go-live checklist (production, not done yet)
+
+1. Apply the schema: `npx wrangler d1 execute hunaindada-analytics --remote --file migrations/0001_outbound_clicks.sql` (the function also creates the table on first write if it is missing).
+2. Bind `hunaindada-analytics` as `DB` on the production environment of the `hunaindada` Pages project.
+3. Merge `preview` to `main` and deploy with `_worker.js` and `_routes.json` included, after approval.
+4. Web Analytics only matches the hostname it was created for (`hunaindada.com`), so check the dashboard after launch.
