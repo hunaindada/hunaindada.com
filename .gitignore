@@ -1,8 +1,4 @@
-.DS_Store
+media/
 node_modules/
-.lighthouseci/
-*.report.html
-*.report.json
 .wrangler/
-dist/
-__pycache__/
+.DS_Store
