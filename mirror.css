@@ -1,5 +1,0 @@
-.Header-nav-item--folder:is(:focus-within,.expanded) .Header-nav-folder { opacity:1;visibility:visible;pointer-events:auto; }
-@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation-duration:0s!important}}
-.squarespace-comments:empty{height:30px}
-.Header [data-nc-element] { max-width:100%; }
-.Header .Header-nav-inner { white-space:normal; }
