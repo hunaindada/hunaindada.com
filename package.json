@@ -1,0 +1,8 @@
+{
+  "name": "hunaindada-piper-muse",
+  "private": true,
+  "scripts": {
+    "postinstall": "node expand.mjs",
+    "build": "node expand.mjs"
+  }
+}
