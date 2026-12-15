@@ -1,9 +1,42 @@
+# Cloudflare Pages (and Workers static assets) headers
+
 /*
-  X-Robots-Tag: noindex, nofollow, noarchive
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'none'; img-src 'self' data:; font-src 'self'; media-src 'self'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; frame-src 'none'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Cache-Control: public, max-age=0, must-revalidate
+
+/styles.css
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/og-image.png
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/favicon.ico
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/apple-touch-icon.png
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/robots.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/sitemap.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
