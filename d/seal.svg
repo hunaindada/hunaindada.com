@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="97" fill="#871e13" stroke="#ffd18a" stroke-width="3"/>
+<circle cx="100" cy="100" r="90" fill="none" stroke="#f8c383"/>
+<g fill="#ffb54e" transform="translate(100 66)">
+<path id="p" d="M0 0Q-14-20 0-38Q14-20 0 0"/>
+<use href="#p" transform="rotate(-34) scale(.8)"/><use href="#p" transform="rotate(34) scale(.8)"/>
+<use href="#p" transform="rotate(-72) scale(.7)"/><use href="#p" transform="rotate(72) scale(.7)"/></g>
+<path fill="#fff4cf" fill-rule="evenodd" id="a" d="M24 75H40C66 75 66 117 40 117H24V113H27V79H24ZM37 79V113H40C52 113 52 79 40 79ZM59 117V113H62L75 75H82L95 113H98V117H79V113H84L81 104H69L66 113H72V117ZM70 100H80L75 84Z"/>
+<use href="#a" x="77"/><path d="M48 128H152M72 157H128" stroke="#ffbd65" stroke-width="2"/>
+<text x="103" y="148" fill="#fff4cf" font-family="Georgia,serif" font-size="18" letter-spacing="6" text-anchor="middle">FOODS</text><path fill="#ffb54e" d="M100 162l5 6-5 7-5-7Z"/></svg>
