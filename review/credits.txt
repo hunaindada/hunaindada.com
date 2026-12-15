@@ -1,6 +1,0 @@
-Independent reviews page demonstration
-Adapted review summaries and rating snapshot from the public shop page at https://www.cars-autos.com/reviews
-Photo credits, used under https://unsplash.com/license
-Drive   Tim Mossholder    https://unsplash.com/photos/boy-inside-vehicle-29Q-AoWCX1g
-Service Kate Ibragimova   https://unsplash.com/photos/mechanic-inspecting-car-engine-bEGTsOCnHro
-Quicksand, Inter Tight and Oswald are distributed under their accompanying SIL Open Font Licenses.
