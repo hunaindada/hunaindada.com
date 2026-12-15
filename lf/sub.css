@@ -1,0 +1,57 @@
+.lfsub{font-weight:300;line-height:1.5;text-align:center;color:#000;overflow-wrap:anywhere;padding-bottom:4rem}
+.lfsub h1,.lfsub h2{font:300 32px/1.1 var(--head,Merriweather,serif);margin:0 0 24px;color:inherit;text-transform:none;letter-spacing:0}
+.lfsub h1{font-size:44px;margin-bottom:8px}
+.lfsub a{color:#238198;text-decoration:none}
+.lfsub a:hover{text-decoration:underline}
+.lfsub p{margin:0 auto 16px}
+.lfsub .lfbutton{display:inline-block;max-width:100%;font:inherit;font-weight:400;letter-spacing:1px;border:2px solid #238198;padding:8px 16px;margin:16px 10px;background:white;transition:background .25s,color .25s}
+.lfsub .lfbutton:hover,.lfsub .lfbutton[aria-current=true]{text-decoration:none;color:white;background:#238198}
+.lflead{display:grid;place-items:center;position:relative;background:black;color:white;min-height:100vh;border-bottom:8px solid #238198}
+.lflead>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.lflead>img:first-child{opacity:1}
+.lflead:has(.lfcaption)>img{filter:brightness(.65)}
+.lfcaption{position:relative;width:min(804px,90%);padding:110px 0}
+.lfcaption h1{font-size:56px}
+.lflead button{color:white;background:transparent;border:none;padding:0;cursor:pointer}
+.lfplay,.lfdots{position:absolute;bottom:20px}
+.lfdots{left:24px;display:flex;flex-wrap:wrap;max-width:70%}
+.lfdots button{width:24px;height:22px}
+.lfdots button:after{content:"";display:block;margin:auto;border:1px solid white;width:10px;height:10px;border-radius:100%}
+.lfdots button[aria-current=true]:after{background:white}
+.lfplay{right:28px;font-size:26px}
+.lfpad{height:190px}
+.lfband{width:min(90%,1296px);padding:80px 64px 72px;margin:auto}
+.lfcols,.lfpair,.lfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:center}
+.lfgrid{grid-template-columns:repeat(3,minmax(0,1fr));margin:40px auto 72px}
+.lfpair{padding:0 5%;margin-block:32px;text-align:left}
+.lfpair>div{padding:0 11%}
+.lfpair:nth-child(even)>div{order:-1}
+.lfgrid img,.lfpair img{display:block;width:100%;aspect-ratio:1.4;object-fit:cover}
+.lfpair img{aspect-ratio:1.067}
+.lfmap{display:grid;place-items:end center;margin-bottom:48px}
+.lfmap iframe,.lfmap a.lfbutton{grid-area:1/1}
+.lfmap iframe{width:100%;height:522px;border:0}
+.lfmap a.lfbutton{position:relative;margin-bottom:64px}
+.lftabs,.lfpanel{scroll-margin-top:170px}
+.lftabs{margin:0 auto 32px;width:90%}
+.lftabs a.lfbutton{margin:0 6px 16px}
+.lfpanel{max-width:min(580px,80%);margin:auto}
+.lfpanel[hidden]{display:none}
+.lfpanel article{text-align:left;margin:56px auto}
+.lfpanel article h2{font:400 40px/1.1 Oswald,sans-serif;margin-bottom:48px}
+.lfdish{margin-bottom:24px}
+@media(max-width:767px){
+.lfsub h1{font-size:32px}.lfsub h2{font-size:24px}.lfcaption h1{font-size:44px}
+.lfband{padding:56px 5% 32px}
+.lfcols,.lfpair,.lfgrid{grid-template-columns:1fr;gap:32px}
+.lfpair:nth-child(even)>div{order:0}
+.lfpad{height:32px}
+.lflead{min-height:100svh}
+.lfdots{bottom:40px}.lfplay{bottom:40px}
+}
+.lfplain{max-width:min(804px,82%);margin:auto;padding:277px 0 64px}
+.lfplain h1{font-size:56px;padding-top:16px;margin-bottom:16px}
+.lfplain>img{width:min(473px,100%);aspect-ratio:1.5;object-fit:cover;display:block;margin:0 auto 16px}
+.lfplain>img~p{font-size:24px}
+.lfplain>div{margin-top:56px;font-size:18px}
+@media(max-width:991px){.lfplain{padding:64px 0 32px}.lfplain h1{font-size:44px}.lfplain a.lfbutton{margin-inline:auto;width:100%}}
