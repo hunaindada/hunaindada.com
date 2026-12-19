@@ -61,3 +61,14 @@ a:hover::after, a:focus-visible::after { background: var(--accent) }
 a:hover { text-decoration: underline; text-underline-offset: 4px }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 @media(max-width: 350px) { nav {align-items:flex-start; flex-direction:column} }
+
+.bio { max-width: 38rem; margin-top: clamp(1.5rem,4vw,2rem) }
+.bio p { color: var(--ink); font-size: clamp(1.055rem,2.15vw,1.24rem); line-height: 1.5; letter-spacing: -.01em; text-wrap: pretty }
+.bio p + p { margin-top: .68em }
+.bio a { display: inline; font-size: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .17em }
+.bio a::after { content: none }
+.bio a:hover, .bio a:focus-visible { text-decoration-color: var(--accent) }
+@media (max-width: 520px) {
+  main { padding-block: 2rem }
+  .rule { margin-top: 2rem }
+}

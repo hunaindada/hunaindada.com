@@ -1,1 +1,1 @@
-Keep the public landing page limited to name, profession, city, email and LinkedIn. Keep experiments and prior versions outside the public deployment. Check page metadata and link previews when updating the copy.
+See AGENTS.md before making changes. Keep the personal site concise. Include professional work, established projects, interests and contact links. Keep experiments and older portfolios in authenticated, separate environments.
