@@ -12,6 +12,7 @@ card from HTML) and Pillow (to pack the .ico). No other dependencies.
 from __future__ import annotations
 
 import argparse
+import base64
 import struct
 from io import BytesIO
 from pathlib import Path
@@ -20,7 +21,8 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-CHROME = "/usr/bin/google-chrome"
+import os
+CHROME = os.getenv("CHROME", "/usr/bin/google-chrome")
 DEFAULT_MARK = "bays"
 
 INK = "#16140F"
@@ -30,8 +32,8 @@ DOOR = "#FF6A2B"  # brighter orange so the open door reads at 16px
 
 # Copy shown on the share image. Keep in sync with index.html.
 OG_NAME = "Hunain Dada"
-OG_STATEMENT = "Runs industrial at Urban Genesis"
-OG_ROLE = "Senior Managing Director"
+OG_STATEMENT = "Industrial Real Estate Investor"
+OG_ROLE = "Houston, TX"
 
 
 def _tile(body: str, radius: float, label: str) -> str:
@@ -106,7 +108,7 @@ def save_ico(path: Path, images: dict[int, bytes]) -> None:
 
 
 def og_html(svg: str) -> str:
-    font = (ROOT / "fonts" / "inter-tight-latin.woff2").as_uri()
+    font = "data:font/woff2;base64," + base64.b64encode((ROOT / "fonts" / "inter-tight-latin.woff2").read_bytes()).decode("ascii")
     mark = svg.replace("<svg ", '<svg width="84" height="84" ', 1)
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face {{ font-family: "Inter Tight"; src: url("{font}") format("woff2"); font-weight: 400 700; }}
@@ -118,7 +120,7 @@ body {{ margin: 0; width: 1200px; height: 630px; position: relative; overflow: h
   background-size: 48px 48px; background-position: 24px 0;
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); }}
 .mark {{ position: absolute; left: 72px; top: 64px; }}
-.name {{ position: absolute; left: 66px; top: 196px; margin: 0; font-size: 196px; font-weight: 650; letter-spacing: -0.052em; line-height: .9; white-space: nowrap; }}
+.name {{ position: absolute; left: 66px; top: 196px; margin: 0; font-size: 186px; word-spacing: .04em; font-weight: 650; letter-spacing: -0.052em; line-height: .9; white-space: nowrap; }}
 .name i {{ font-style: normal; color: {ACCENT}; }}
 .state {{ position: absolute; left: 72px; top: 410px; margin: 0; font-size: 46px; font-weight: 500; letter-spacing: -0.025em; }}
 .role {{ position: absolute; left: 790px; top: 428px; margin: 0; padding-left: 26px; border-left: 1px solid rgba(22,20,15,.34); font: 500 20px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: #4A453D; }}
