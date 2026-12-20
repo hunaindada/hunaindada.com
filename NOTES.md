@@ -1,1 +1,1 @@
-See AGENTS.md before making changes. Keep the personal site concise. Include professional work, established projects, interests and contact links. Keep experiments and older portfolios in authenticated, separate environments.
+Read AGENTS.md before editing. The current public placeholder is limited to Hunain Dada and hello@hunaindada.com, including metadata and the share image. Preserve earlier versions in history.
